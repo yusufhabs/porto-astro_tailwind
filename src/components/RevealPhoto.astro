@@ -1,0 +1,57 @@
+<div class="reveal-photo relative w-[280px] sm:w-[340px] aspect-[4/5] rounded-3xl overflow-hidden border border-neutral-800 mx-auto">
+  <!-- Layer bawah: foto asli -->
+  <img
+    src="/images/gambar_layer_2.png"
+    alt="Foto asli"
+    class="absolute inset-0 w-full h-full object-cover"
+  />
+  <!-- Layer atas: ilustrasi/astronot, dipotong mengikuti kursor -->
+  <img
+    id="reveal-mask-layer"
+    src="/images/gambar_layer_1.png"
+    alt="Ilustrasi"
+    class="absolute inset-0 w-full h-full object-cover"
+    style="-webkit-mask-image: radial-gradient(circle 0px at 50% 50%, transparent 0%, black 0%); mask-image: radial-gradient(circle 0px at 50% 50%, transparent 0%, black 0%);"
+  />
+</div>
+
+<script>
+  function initRevealPhoto() {
+    const wrapper = document.querySelector('.reveal-photo') as HTMLElement | null;
+    const maskLayer = document.getElementById('reveal-mask-layer') as HTMLElement | null;
+    if (!wrapper || !maskLayer) return;
+
+    const RADIUS = 130; // ukuran lubang reveal dalam px
+
+    function updateMask(x: number, y: number) {
+<!--  maskLayer!.style.maskImage = `radial-gradient(circle ${RADIUS}px at ${x}px ${y}px, transparent 0%, black 100%)`; -->
+      maskLayer!.style.maskImage = `radial-gradient(circle ${RADIUS}px at ${x}px ${y}px, transparent 0%, transparent 75%, black 100%)`;
+      maskLayer!.style.webkitMaskImage = maskLayer!.style.maskImage;
+    }
+
+    wrapper.addEventListener('mousemove', (e) => {
+      const rect = wrapper.getBoundingClientRect();
+      updateMask(e.clientX - rect.left, e.clientY - rect.top);
+    });
+
+    wrapper.addEventListener('mouseleave', () => {
+      // Tutup total lubang reveal saat mouse keluar dari area foto
+      maskLayer!.style.maskImage = `radial-gradient(circle 0px at 50% 50%, transparent 0%, black 0%)`;
+      maskLayer!.style.webkitMaskImage = maskLayer!.style.maskImage;
+    });
+
+    // dukungan sentuh (mobile)
+    wrapper.addEventListener('touchmove', (e) => {
+      const touch = e.touches[0];
+      const rect = wrapper.getBoundingClientRect();
+      updateMask(touch.clientX - rect.left, touch.clientY - rect.top);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initRevealPhoto); 
+  } else {
+    initRevealPhoto();
+  }
+  document.addEventListener('astro:page-load', initRevealPhoto);
+</script>

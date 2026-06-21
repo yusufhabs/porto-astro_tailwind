@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+
+const projectsRaw = await getCollection('projects');
+const projects = projectsRaw.sort((a, b) => a.data.order - b.data.order);
+
+const filters = [
+  { label: 'Semua', value: 'all' },
+  { label: 'Design', value: 'design' },
+  { label: 'UI/UX', value: 'uiux' },
+  { label: 'Video', value: 'video' },
+  { label: 'IT', value: 'it' },
+];
+---
+
+<section id="projects" class="max-w-5xl mx-auto px-6 py-24 border-t border-neutral-800">
+  <h2 class="text-2xl font-semibold mb-6">Proyek</h2>
+
+  <!-- Tombol filter -->
+  <div class="flex flex-wrap gap-2 mb-8" id="project-filters">
+    {filters.map((f) => (
+      <button
+        type="button"
+        data-filter={f.value}
+        class="filter-btn px-4 py-2 rounded-full text-sm border border-neutral-800 text-neutral-300 hover:border-neutral-500 transition-colors data-[active=true]:bg-white data-[active=true]:text-neutral-950 data-[active=true]:border-white"
+        data-active={f.value === 'all' ? 'true' : 'false'}
+      >
+        {f.label}
+      </button>
+    ))}
+  </div>
+
+  <!-- Grid project, tiap card dikasih data-category -->
+  <div class="grid sm:grid-cols-2 gap-6" id="project-grid">
+    {projects.map((project) => (
+      <div data-category={project.data.category} class="project-item">
+        <ProjectCard
+          title={project.data.title}
+          description={project.data.description}
+          tags={project.data.tags}
+          href={project.data.link}
+        />
+      </div>
+    ))}
+  </div>
+
+  <p id="empty-state" class="hidden text-neutral-500 text-sm mt-6">
+    Belum ada proyek di kategori ini.
+  </p>
+</section>
+
+<script>
+  function initProjectFilter() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const items = document.querySelectorAll<HTMLElement>('.project-item');
+    const emptyState = document.getElementById('empty-state');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter;
+
+        buttons.forEach((b) => b.setAttribute('data-active', 'false'));
+        btn.setAttribute('data-active', 'true');
+
+        let visibleCount = 0;
+        items.forEach((item) => {
+          const match = selected === 'all' || item.dataset.category === selected;
+          item.style.display = match ? '' : 'none';
+          if (match) visibleCount++;
+        });
+
+        emptyState?.classList.toggle('hidden', visibleCount > 0);
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProjectFilter);
+  } else {
+    initProjectFilter();
+  }
+  document.addEventListener('astro:page-load', initProjectFilter);
+</script>

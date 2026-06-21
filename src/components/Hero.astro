@@ -1,0 +1,37 @@
+---
+interface Props {
+  name?: string;
+  role?: string;
+  tagline?: string;
+}
+
+const {
+  name = 'Halo, saya Nama Kamu',
+  role = 'Frontend / Fullstack Developer',
+  tagline = 'Saya membangun web yang cepat, rapi, dan enak dipakai.',
+} = Astro.props;
+---
+
+<section class="min-h-screen flex flex-col justify-center px-6 max-w-5xl mx-auto">
+  <p class="text-sm uppercase tracking-widest text-neutral-400 mb-4">{role}</p>
+  <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-tight">
+    {name}
+  </h1>
+  <p class="mt-6 text-lg text-neutral-400 max-w-xl">
+    {tagline}
+  </p>
+  <div class="mt-8 flex gap-4">
+    <a
+      href="#projects"
+      class="px-5 py-2.5 rounded-full bg-white text-neutral-950 text-sm font-medium hover:bg-neutral-200 transition-colors"
+    >
+      Lihat Proyek
+    </a>
+    <a
+      href="#contact"
+      class="px-5 py-2.5 rounded-full border border-neutral-700 text-sm font-medium hover:border-neutral-500 transition-colors"
+    >
+      Hubungi Saya
+    </a>
+  </div>
+</section>

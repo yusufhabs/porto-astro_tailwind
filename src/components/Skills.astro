@@ -1,0 +1,31 @@
+---
+// Edit array ini sesuai software yang kamu pakai.
+// "icon" pakai slug dari https://simpleicons.org (huruf kecil, tanpa spasi)
+const skills = [
+  { name: 'Figma', icon: 'figma' },
+  { name: 'Photoshop', icon: 'adobephotoshop' },
+  { name: 'Illustrator', icon: 'adobeillustrator' },
+  { name: 'Premiere Pro', icon: 'adobepremierepro' },
+  { name: 'After Effects', icon: 'adobeaftereffects' },
+  { name: 'Visual Studio Code', icon: 'visualstudiocode' },
+  { name: 'JavaScript', icon: 'javascript' },
+  { name: 'React', icon: 'react' },
+];
+---
+
+<section id="skills" class="max-w-5xl mx-auto px-6 py-24 border-t border-neutral-800">
+  <h2 class="text-2xl font-semibold mb-8">Keahlian & Tools</h2>
+  <div class="flex flex-wrap gap-4">
+    {skills.map((skill) => (
+      <div class="flex items-center gap-2 rounded-full border border-neutral-800 px-4 py-2 hover:border-neutral-600 transition-colors">
+        <img
+          src={`https://cdn.simpleicons.org/${skill.icon}/ffffff`}
+          alt={skill.name}
+          class="w-5 h-5"
+          loading="lazy"
+        />
+        <span class="text-sm text-neutral-300">{skill.name}</span>
+      </div>
+    ))}
+  </div>
+</section>
