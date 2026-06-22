@@ -1,7 +1,7 @@
 ---
-name: "UKM Desain Kampus"
-role: "Anggota Aktif"
-period: "2022 - 2023"
+name: "Ikatan Mahasiswa Magetan di Surabaya"
+role: "Koordinator Media Kreatif"
+period: "2026"
 logo: "/images/org-logo-2.png"
 order: 2
 ---
