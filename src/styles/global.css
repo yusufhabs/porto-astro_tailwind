@@ -1,1 +1,116 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #09090b;
+    color: #ededed;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #ededed;
+    color: #09090b;
+  }
+}
+
+/* Subtle architectural dot pattern for Hero backdrop */
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Tactile card surface with crisp top-edge specular rim */
+.surface-card {
+  background-color: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 12px 30px -15px rgba(0, 0, 0, 0.7);
+}
+
+.surface-card-hover {
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.surface-card-hover:hover {
+  background-color: #151519;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Cursor-tracking subtle sheen for interactive cards */
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.05),
+    transparent 65%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .surface-card-hover:hover {
+    transform: none;
+  }
+}
+
+/* Case study markdown content */
+.prose-clean h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f5f5f5;
+  letter-spacing: -0.02em;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose-clean p {
+  color: #a3a3a3;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+
+.prose-clean ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  color: #a3a3a3;
+  margin-bottom: 1rem;
+}
+
+.prose-clean li {
+  margin-bottom: 0.35rem;
+  line-height: 1.65;
+}
+
+.prose-clean strong {
+  color: #f5f5f5;
+  font-weight: 600;
+}

@@ -1,0 +1,121 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { profile } from '../../data/profile';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const categoryLabels: Record<string, string> = {
+  uiux: 'UI/UX Design',
+  design: 'Graphic Design',
+  video: 'Video Production',
+  it: 'IT & Development',
+};
+---
+
+<Layout
+  title={`${project.data.title} — ${profile.name}`}
+  description={project.data.description}
+>
+  <Header />
+
+  <main class="pt-24 pb-10">
+    <article class="max-w-5xl mx-auto px-6 sm:px-10 lg:px-16">
+      <a
+        href="/#projects"
+        class="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-neutral-100 transition-colors mb-5"
+      >
+        <span>&larr;</span>
+        <span>Kembali ke Proyek</span>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-neutral-400 mb-3">
+        <span>{categoryLabels[project.data.category] ?? project.data.category}</span>
+        {project.data.year && <span>· {project.data.year}</span>}
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-neutral-100 leading-tight">
+        {project.data.title}
+      </h1>
+
+      <p class="mt-4 text-base text-neutral-400 leading-relaxed">
+        {project.data.description}
+      </p>
+
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-neutral-800/80">
+        <ul class="flex flex-wrap gap-2">
+          {project.data.tags.map((tag) => (
+            <li class="font-mono text-xs px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300">
+              {tag}
+            </li>
+          ))}
+        </ul>
+
+        {project.data.link && (
+          <a
+            href={project.data.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-neutral-100 text-neutral-950 text-sm font-medium hover:bg-white transition-colors"
+          >
+            <span>{project.data.linkLabel || 'Lihat Proyek'}</span>
+            <span>↗</span>
+          </a>
+        )}
+      </div>
+
+      {project.data.image && project.data.showImageInDetail && (
+        <div class="my-6 rounded-xl overflow-hidden border border-neutral-800 bg-neutral-950">
+          <img
+            src={project.data.image}
+            alt={project.data.title}
+            class="w-full h-auto object-cover"
+          />
+        </div>
+      )}
+
+      {project.data.gallery.length > 0 && (
+        <div
+          class={
+            project.data.galleryLayout === 'mobile'
+              ? 'my-6 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl'
+              : 'my-6 grid sm:grid-cols-2 gap-4'
+          }
+        >
+          {project.data.gallery.map((item) => (
+            <figure class="surface-card rounded-xl overflow-hidden flex flex-col justify-between">
+              <img
+                src={item.src}
+                alt={item.caption || project.data.title}
+                class="w-full h-auto object-cover border-b border-white/[0.06]"
+                loading="lazy"
+              />
+              {item.caption && (
+                <figcaption class="px-3.5 py-2.5 text-xs font-mono text-neutral-400">
+                  {item.caption}
+                </figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
+      )}
+
+      <div class="prose-clean mt-6">
+        <Content />
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

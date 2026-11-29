@@ -1,24 +1,141 @@
 ---
+import { profile } from '../data/profile';
+
 const navItems = [
-  { label: 'About', href: '#about' },
-  { label: 'Organisasi', href: '#organizations' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Tentang', href: '/#about', id: 'about' },
+  { label: 'Pengalaman', href: '/#experience', id: 'experience' },
+  { label: 'Tools', href: '/#skills', id: 'skills' },
+  { label: 'Proyek', href: '/#projects', id: 'projects' },
+  { label: 'Kontak', href: '/#contact', id: 'contact' },
 ];
 ---
 
-<header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-neutral-950/60 border-b border-neutral-800">
-  <nav class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between px-6 py-4">
-    <a href="/" class="font-semibold tracking-tight text-lg">Yusuf Habibullah Santoso</a>
-    <ul class="flex gap-6 text-sm text-neutral-300">
+<header class="fixed top-0 inset-x-0 z-50 bg-[#09090b]/85 backdrop-blur-md border-b border-white/[0.08]">
+  <nav
+    aria-label="Navigasi utama"
+    class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 h-16 flex items-center justify-between gap-4"
+  >
+    <a
+      href="/"
+      class="flex items-center gap-3 font-semibold tracking-tight text-sm sm:text-base text-neutral-100 hover:text-white truncate"
+    >
+      <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-neutral-900 border border-white/10 font-mono text-xs text-neutral-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+        YH
+      </span>
+      <span class="truncate">{profile.name}</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden md:flex items-center gap-1 text-sm text-neutral-400">
       {navItems.map((item) => (
         <li>
-          <a href={item.href} class="hover:text-white transition-colors">
+          <a
+            href={item.href}
+            data-nav-target={item.id}
+            class="nav-link px-3 py-1.5 rounded-lg hover:text-neutral-100 hover:bg-white/[0.04] transition-colors data-[active=true]:text-neutral-100 data-[active=true]:bg-white/[0.06]"
+          >
             {item.label}
           </a>
         </li>
       ))}
     </ul>
+
+    <!-- Mobile toggle -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Menu navigasi"
+      class="md:hidden inline-flex items-center justify-center h-9 w-9 rounded-lg border border-neutral-800 bg-neutral-900/70 text-neutral-300 hover:text-white hover:border-neutral-700 transition-colors"
+    >
+      <svg id="menu-icon-open" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <svg id="menu-icon-close" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
   </nav>
+
+  <!-- Mobile dropdown -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden border-t border-white/[0.08] bg-[#09090b] px-6 py-3"
+  >
+    <ul class="flex flex-col">
+      {navItems.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="mobile-nav-link block py-2.5 text-sm text-neutral-300 hover:text-white transition-colors border-b border-neutral-900 last:border-b-0"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
 </header>
+
+<script>
+  function initHeader() {
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    if (btn && menu && iconOpen && iconClose) {
+      function setOpen(open: boolean) {
+        btn!.setAttribute('aria-expanded', String(open));
+        menu!.classList.toggle('hidden', !open);
+        iconOpen!.classList.toggle('hidden', open);
+        iconClose!.classList.toggle('hidden', !open);
+      }
+
+      btn.addEventListener('click', () => {
+        setOpen(btn.getAttribute('aria-expanded') !== 'true');
+      });
+
+      menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+        }
+      });
+    }
+
+    // Active section highlight on scroll
+    const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-link');
+    const sections = ['about', 'experience', 'skills', 'projects', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (sections.length && navLinks.length && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach((link) => {
+                link.setAttribute('data-active', String(link.dataset.navTarget === id));
+              });
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px' }
+      );
+      sections.forEach((s) => observer.observe(s));
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeader);
+  } else {
+    initHeader();
+  }
+  document.addEventListener('astro:page-load', initHeader);
+</script>

@@ -1,18 +1,32 @@
-<div class="reveal-photo relative w-[280px] sm:w-[340px] aspect-[4/5] rounded-3xl overflow-hidden border border-neutral-800 mx-auto">
-  <!-- Layer bawah: foto asli -->
-  <img
-    src="/images/gambar_layer_2.png"
-    alt="Foto asli"
-    class="absolute inset-0 w-full h-full object-cover"
-  />
-  <!-- Layer atas: ilustrasi/astronot, dipotong mengikuti kursor -->
-  <img
-    id="reveal-mask-layer"
-    src="/images/gambar_layer_1.png"
-    alt="Ilustrasi"
-    class="absolute inset-0 w-full h-full object-cover"
-    style="-webkit-mask-image: radial-gradient(circle 0px at 50% 50%, transparent 0%, black 0%); mask-image: radial-gradient(circle 0px at 50% 50%, transparent 0%, black 0%);"
-  />
+<div class="surface-card rounded-2xl p-3 max-w-[360px] lg:max-w-[400px] mx-auto lg:mx-0">
+  <div
+    class="reveal-photo relative w-full aspect-[4/5] rounded-xl overflow-hidden border border-white/[0.08] bg-neutral-950 cursor-pointer select-none"
+    role="button"
+    tabindex="0"
+    aria-label="Foto interaktif — arahkan kursor atau ketuk untuk membuka foto asli"
+  >
+    <!-- Layer bawah: foto asli -->
+    <img
+      src="/images/gambar_layer_2.png"
+      alt="Foto Yusuf Habibullah Santoso"
+      class="absolute inset-0 w-full h-full object-cover brightness-[0.95] contrast-[1.03]"
+      loading="lazy"
+    />
+    <!-- Layer atas: ilustrasi astronot -->
+    <img
+      id="reveal-mask-layer"
+      src="/images/gambar_layer_1.png"
+      alt="Ilustrasi Astronot"
+      class="absolute inset-0 w-full h-full object-cover transition-opacity duration-200"
+      style="-webkit-mask-image: radial-gradient(circle 0px at 50% 50%, transparent 0%, black 0%); mask-image: radial-gradient(circle 0px at 50% 50%, transparent 0%, black 0%);"
+      loading="lazy"
+    />
+  </div>
+
+  <div class="pt-3 px-1 flex items-center justify-between gap-3 text-xs">
+    <span class="text-neutral-300 font-medium truncate">Yusuf H. Santoso</span>
+    <span class="font-mono text-neutral-500 shrink-0">Hover / klik</span>
+  </div>
 </div>
 
 <script>
@@ -21,12 +35,29 @@
     const maskLayer = document.getElementById('reveal-mask-layer') as HTMLElement | null;
     if (!wrapper || !maskLayer) return;
 
-    const RADIUS = 130; // ukuran lubang reveal dalam px
+    const RADIUS = 130;
+    let lockedOpen = false;
+
+    function resetMask() {
+      maskLayer!.style.opacity = '1';
+      maskLayer!.style.maskImage = 'radial-gradient(circle 0px at 50% 50%, transparent 0%, black 0%)';
+      maskLayer!.style.webkitMaskImage = maskLayer!.style.maskImage;
+    }
 
     function updateMask(x: number, y: number) {
-<!--  maskLayer!.style.maskImage = `radial-gradient(circle ${RADIUS}px at ${x}px ${y}px, transparent 0%, black 100%)`; -->
+      if (lockedOpen) return;
+      maskLayer!.style.opacity = '1';
       maskLayer!.style.maskImage = `radial-gradient(circle ${RADIUS}px at ${x}px ${y}px, transparent 0%, transparent 75%, black 100%)`;
       maskLayer!.style.webkitMaskImage = maskLayer!.style.maskImage;
+    }
+
+    function toggleReveal() {
+      lockedOpen = !lockedOpen;
+      if (lockedOpen) {
+        maskLayer!.style.opacity = '0';
+      } else {
+        resetMask();
+      }
     }
 
     wrapper.addEventListener('mousemove', (e) => {
@@ -35,21 +66,36 @@
     });
 
     wrapper.addEventListener('mouseleave', () => {
-      // Tutup total lubang reveal saat mouse keluar dari area foto
-      maskLayer!.style.maskImage = `radial-gradient(circle 0px at 50% 50%, transparent 0%, black 0%)`;
-      maskLayer!.style.webkitMaskImage = maskLayer!.style.maskImage;
+      if (!lockedOpen) resetMask();
     });
 
-    // dukungan sentuh (mobile)
-    wrapper.addEventListener('touchmove', (e) => {
-      const touch = e.touches[0];
-      const rect = wrapper.getBoundingClientRect();
-      updateMask(touch.clientX - rect.left, touch.clientY - rect.top);
+    wrapper.addEventListener(
+      'touchmove',
+      (e) => {
+        if (lockedOpen) return;
+        const touch = e.touches[0];
+        if (!touch) return;
+        const rect = wrapper.getBoundingClientRect();
+        updateMask(touch.clientX - rect.left, touch.clientY - rect.top);
+      },
+      { passive: true }
+    );
+
+    wrapper.addEventListener('touchend', () => {
+      if (!lockedOpen) resetMask();
+    });
+
+    wrapper.addEventListener('click', toggleReveal);
+    wrapper.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleReveal();
+      }
     });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initRevealPhoto); 
+    document.addEventListener('DOMContentLoaded', initRevealPhoto);
   } else {
     initRevealPhoto();
   }

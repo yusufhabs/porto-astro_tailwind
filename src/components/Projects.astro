@@ -14,40 +14,50 @@ const filters = [
 ];
 ---
 
-<section id="projects" class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 px-6 py-24 border-t border-neutral-800">
-  <h2 class="text-2xl font-semibold mb-6">Proyek</h2>
-
-  <!-- Tombol filter -->
-  <div class="flex flex-wrap gap-2 mb-8" id="project-filters">
-    {filters.map((f) => (
-      <button
-        type="button"
-        data-filter={f.value}
-        class="filter-btn px-4 py-2 rounded-full text-sm border border-neutral-800 text-neutral-300 hover:border-neutral-500 transition-colors data-[active=true]:bg-white data-[active=true]:text-neutral-950 data-[active=true]:border-white"
-        data-active={f.value === 'all' ? 'true' : 'false'}
-      >
-        {f.label}
-      </button>
-    ))}
-  </div>
-
-  <!-- Grid project, tiap card dikasih data-category -->
-  <div class="grid sm:grid-cols-2 gap-6" id="project-grid">
-    {projects.map((project) => (
-      <div data-category={project.data.category} class="project-item">
-        <ProjectCard
-          title={project.data.title}
-          description={project.data.description}
-          tags={project.data.tags}
-          href={project.data.link}
-        />
+<section id="projects" class="py-12 sm:py-14 border-t border-white/[0.07]">
+  <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-sm font-mono uppercase tracking-wider text-neutral-400">Proyek</h2>
+        <p class="text-sm text-neutral-400 mt-1">Klik kartu proyek untuk melihat ringkasan pengerjaan.</p>
       </div>
-    ))}
-  </div>
 
-  <p id="empty-state" class="hidden text-neutral-500 text-sm mt-6">
-    Belum ada proyek di kategori ini.
-  </p>
+      <!-- Filter -->
+      <div class="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-neutral-900/80 border border-white/[0.08] self-start" id="project-filters">
+        {filters.map((f) => (
+          <button
+            type="button"
+            data-filter={f.value}
+            data-active={f.value === 'all' ? 'true' : 'false'}
+            class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 hover:text-neutral-200 transition-colors cursor-pointer data-[active=true]:bg-neutral-100 data-[active=true]:text-neutral-950"
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Grid project -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="project-grid">
+      {projects.map((project) => (
+        <div data-category={project.data.category} class="project-item">
+          <ProjectCard
+            title={project.data.title}
+            description={project.data.description}
+            category={project.data.category}
+            tags={project.data.tags}
+            image={project.data.image}
+            year={project.data.year}
+            href={`/projects/${project.id}`}
+          />
+        </div>
+      ))}
+    </div>
+
+    <p id="empty-state" class="hidden text-neutral-500 text-sm mt-6">
+      Belum ada proyek di kategori ini.
+    </p>
+  </div>
 </section>
 
 <script>
@@ -55,6 +65,7 @@ const filters = [
     const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
     const items = document.querySelectorAll<HTMLElement>('.project-item');
     const emptyState = document.getElementById('empty-state');
+    if (!buttons.length) return;
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {

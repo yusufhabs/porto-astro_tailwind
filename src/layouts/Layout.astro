@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { profile } from '../data/profile';
 
 interface Props {
   title?: string;
@@ -7,22 +8,58 @@ interface Props {
 }
 
 const {
-  title = 'Nama Kamu — Portfolio',
-  description = 'Portofolio dan proyek-proyek saya.',
+  title = `${profile.name} — Portfolio`,
+  description = 'Portofolio Yusuf Habibullah Santoso — Mahasiswa Teknik Informatika PENS. Videografi, Editing, Desain Grafis, UI/UX, dan Web / Mobile Development.',
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang="id" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="description" content={description} />
-    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="bg-neutral-950 text-neutral-100 antialiased">
+  <body class="bg-[#09090b] text-neutral-100 antialiased relative">
+    <!-- Subtle neutral top studio light (monochrome, non-neon) -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-x-0 top-0 h-[520px] -z-10 bg-[radial-gradient(ellipse_75%_60%_at_50%_0%,rgba(255,255,255,0.04),transparent)]"
+    ></div>
+
     <slot />
+
+    <script>
+      function initSpotlightCards() {
+        const cards = document.querySelectorAll<HTMLElement>('.spotlight-card');
+        cards.forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+          });
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSpotlightCards);
+      } else {
+        initSpotlightCards();
+      }
+      document.addEventListener('astro:page-load', initSpotlightCards);
+    </script>
   </body>
 </html>
