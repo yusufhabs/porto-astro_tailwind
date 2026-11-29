@@ -13,8 +13,6 @@ gallery:
     caption: "2. Pencarian Film"
   - src: "/images/mymovies-detail.png"
     caption: "3. Detail Film & Pemeran"
-  - src: "/images/mymovies-favorite.png"
-    caption: "4. Daftar Favorit"
 order: 2
 ---
 
