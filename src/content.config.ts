@@ -16,11 +16,21 @@ const projects = defineCollection({
         z.object({
           src: z.string(),
           caption: z.string().optional(),
+          href: z.string().url().optional(),
+          hrefLabel: z.string().optional(),
         })
       )
       .default([]),
     link: z.string().url().optional(),
     linkLabel: z.string().optional(),
+    links: z
+      .array(
+        z.object({
+          label: z.string(),
+          url: z.string().url(),
+        })
+      )
+      .default([]),
     year: z.string().optional(),
     featured: z.boolean().default(false),
     order: z.number().default(0),

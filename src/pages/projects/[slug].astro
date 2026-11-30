@@ -18,7 +18,7 @@ const { Content } = await render(project);
 
 const categoryLabels: Record<string, string> = {
   uiux: 'UI/UX Design',
-  design: 'Graphic Design',
+  design: 'Design & Visual',
   video: 'Video Production',
   it: 'IT & Development',
 };
@@ -62,16 +62,31 @@ const categoryLabels: Record<string, string> = {
           ))}
         </ul>
 
-        {project.data.link && (
-          <a
-            href={project.data.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-neutral-100 text-neutral-950 text-sm font-medium hover:bg-white transition-colors"
-          >
-            <span>{project.data.linkLabel || 'Lihat Proyek'}</span>
-            <span>↗</span>
-          </a>
+        {(project.data.link || project.data.links.length > 0) && (
+          <div class="flex flex-wrap gap-2">
+            {project.data.link && (
+              <a
+                href={project.data.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-neutral-100 text-neutral-950 text-sm font-medium hover:bg-white transition-colors"
+              >
+                <span>{project.data.linkLabel || 'Lihat Proyek'}</span>
+                <span>↗</span>
+              </a>
+            )}
+            {project.data.links.map((item) => (
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-neutral-100 text-xs sm:text-sm font-medium hover:bg-neutral-800 transition-colors"
+              >
+                <span>{item.label}</span>
+                <span>↗</span>
+              </a>
+            ))}
+          </div>
         )}
       </div>
 
@@ -101,9 +116,19 @@ const categoryLabels: Record<string, string> = {
                 class="w-full h-auto object-cover border-b border-white/[0.06]"
                 loading="lazy"
               />
-              {item.caption && (
-                <figcaption class="px-3.5 py-2.5 text-xs font-mono text-neutral-400">
-                  {item.caption}
+              {(item.caption || item.href) && (
+                <figcaption class="px-3.5 py-2.5 text-xs font-mono text-neutral-400 flex items-center justify-between gap-3">
+                  <span>{item.caption}</span>
+                  {item.href && (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-neutral-200 hover:text-white underline underline-offset-4 shrink-0"
+                    >
+                      {item.hrefLabel || 'Buka Tautan'} ↗
+                    </a>
+                  )}
                 </figcaption>
               )}
             </figure>
