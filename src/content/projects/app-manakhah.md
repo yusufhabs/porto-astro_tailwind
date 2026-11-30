@@ -10,7 +10,7 @@ gallery:
   - src: "/images/app-manakhah-admin.png"
     caption: "Dashboard Admin Toko"
 year: "2025"
-order: 3
+order: 4
 ---
 
 <!-- Tambahkan `link: "https://github.com/..."` jika ingin menautkan repository GitHub. -->

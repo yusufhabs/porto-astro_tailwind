@@ -21,7 +21,7 @@ links:
   - label: "Post 2: Mbulan Ndhadhari Ep. 15"
     url: "https://www.instagram.com/p/CxN5mIcvCIO/"
 year: "2023"
-order: 7
+order: 8
 ---
 
 ## Ringkasan

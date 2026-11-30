@@ -21,7 +21,7 @@ links:
   - label: "Reel 2: Pengukuhan Paskibraka"
     url: "https://www.instagram.com/reel/Cv_vqUXgqAM/"
 year: "2023"
-order: 6
+order: 7
 ---
 
 ## Ringkasan

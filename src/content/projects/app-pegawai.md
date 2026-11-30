@@ -8,7 +8,7 @@ gallery:
   - src: "/images/app-pegawai-employees.png"
     caption: "Halaman Data Pegawai (DataTables CRUD)"
 year: "2025"
-order: 1
+order: 2
 ---
 
 <!-- Tambahkan `link: "https://github.com/..."` jika ingin menautkan repository GitHub. -->

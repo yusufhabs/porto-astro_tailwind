@@ -21,7 +21,7 @@ links:
   - label: "Post 2: Hari Jadi Lumajang"
     url: "https://www.instagram.com/p/C03A4aqPrHh/"
 year: "2023"
-order: 8
+order: 9
 ---
 
 ## Ringkasan

@@ -13,7 +13,7 @@ gallery:
     caption: "2. Pencarian Film"
   - src: "/images/mymovies-detail.png"
     caption: "3. Detail Film & Pemeran"
-order: 2
+order: 3
 ---
 
 <!-- Tambahkan `link: "https://github.com/..."` jika ingin menautkan repository GitHub. -->
