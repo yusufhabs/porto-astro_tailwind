@@ -10,9 +10,9 @@ order: 5
 ---
 
 ## Ringkasan
-Website pribadi untuk mendokumentasikan proyek IT, pengalaman PKL, keorganisasian, serta karya desain dan video dalam satu tempat yang ringan.
+Website pribadi untuk mendokumentasikan proyek IT, pengalaman PKL, organisasi, serta karya desain dan video.
 
 ## Implementasi Teknis
 - Menggunakan **Astro Content Collections** berbasis Markdown untuk memisahkan data proyek dan pengalaman dari komponen tampilan.
-- Styling menggunakan **Tailwind CSS** dengan tata letak responsif dan navigasi mobile.
-- Halaman studi kasus proyek digenerate secara statis untuk setiap entri Markdown.
+- Styling memakai **Tailwind CSS** dengan tata letak responsif di desktop maupun mobile.
+- Halaman tiap proyek dibangkitkan secara statis dari file Markdown masing-masing.

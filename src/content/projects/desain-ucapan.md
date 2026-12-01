@@ -1,6 +1,6 @@
 ---
-title: "Desain Ucapan Hari Besar — Prokopim Magetan"
-description: "Perancangan grafis konten ucapan hari besar nasional dan peringatan daerah untuk publikasi media sosial resmi."
+title: "Desain Ucapan Hari Besar (Prokopim Magetan)"
+description: "Desain grafis ucapan hari besar nasional dan peringatan daerah untuk media sosial resmi Pemerintah Kabupaten Magetan."
 category: "design"
 tags: ["Graphic Design", "Social Media", "Instagram", "PKL"]
 image: "/images/desain-ucapan-cover.png"
@@ -15,18 +15,13 @@ gallery:
     caption: "2. Ucapan Hari Jadi ke-768 Kab. Lumajang (15 Des 2023)"
     href: "https://www.instagram.com/p/C03A4aqPrHh/"
     hrefLabel: "Buka di Instagram"
-links:
-  - label: "Post 1: Hari Santri 2023"
-    url: "https://www.instagram.com/p/CyrvXpmPBzH/"
-  - label: "Post 2: Hari Jadi Lumajang"
-    url: "https://www.instagram.com/p/C03A4aqPrHh/"
 year: "2023"
 order: 9
 ---
 
 ## Ringkasan
-Desain konten ucapan resmi **@prokopimmagetan** untuk memperingati hari besar nasional serta hari jadi daerah, menyesuaikan tata letak foto pimpinan, tipografi tema, logo acara, dan identitas instansi.
+Desain konten ucapan untuk akun resmi **@prokopimmagetan** selama kegiatan PKL saat SMK pada momen hari besar nasional dan peringatan hari jadi daerah, menyesuaikan tata letak foto pimpinan, tipografi tema, logo acara, serta identitas instansi.
 
 ## Karya yang Dilampirkan
-1. **Selamat Hari Santri Nasional Tahun 2023 (22 Oktober 2023):** Desain ucapan resmi dengan tema *"Jihad Santri Jayakan Negeri"* ([Lihat Post Instagram](https://www.instagram.com/p/CyrvXpmPBzH/)).
-2. **Selamat Hari Jadi ke-768 Kabupaten Lumajang (15 Desember 2023):** Desain ucapan resmi atas nama Pemerintah Kabupaten Magetan dengan tema *"Sinergi Bersama Kuatkan UMKM"* ([Lihat Post Instagram](https://www.instagram.com/p/C03A4aqPrHh/)).
+1. **Selamat Hari Santri Nasional Tahun 2023 (22 Oktober 2023):** Desain ucapan dengan tema "Jihad Santri Jayakan Negeri" ([Lihat Post Instagram](https://www.instagram.com/p/CyrvXpmPBzH/)).
+2. **Selamat Hari Jadi ke-768 Kabupaten Lumajang (15 Desember 2023):** Desain ucapan resmi Pemerintah Kabupaten Magetan dengan tema "Sinergi Bersama Kuatkan UMKM" ([Lihat Post Instagram](https://www.instagram.com/p/C03A4aqPrHh/)).

@@ -28,7 +28,7 @@ const categoryLabels: Record<Props['category'], string> = {
       <img
         src={image}
         alt={title}
-        class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+        class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
         loading="lazy"
       />
     </div>
@@ -68,7 +68,7 @@ const categoryLabels: Record<Props['category'], string> = {
 
       <h3 class="text-lg font-semibold text-neutral-100 group-hover:text-white transition-colors flex items-start justify-between gap-3">
         <span>{title}</span>
-        <span class="text-neutral-500 group-hover:text-neutral-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 text-sm">
+        <span class="text-neutral-500 group-hover:text-neutral-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0 text-sm">
           ↗
         </span>
       </h3>

@@ -5,13 +5,18 @@ import ProjectCard from './ProjectCard.astro';
 const projectsRaw = await getCollection('projects');
 const projects = projectsRaw.sort((a, b) => a.data.order - b.data.order);
 
-const filters = [
+const allFilters = [
   { label: 'Semua', value: 'all' },
   { label: 'Design', value: 'design' },
   { label: 'UI/UX', value: 'uiux' },
   { label: 'Video', value: 'video' },
   { label: 'IT', value: 'it' },
-];
+] as const;
+
+const activeCategories = new Set<string>(projects.map((p) => p.data.category));
+const filters = allFilters.filter(
+  (f) => f.value === 'all' || activeCategories.has(f.value)
+);
 ---
 
 <section id="projects" class="py-12 sm:py-14 border-t border-white/[0.07]">
@@ -19,7 +24,7 @@ const filters = [
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
       <div>
         <h2 class="text-sm font-mono uppercase tracking-wider text-neutral-400">Proyek</h2>
-        <p class="text-sm text-neutral-400 mt-1">Klik kartu proyek untuk melihat ringkasan pengerjaan.</p>
+        <p class="text-sm text-neutral-400 mt-1">Pilih proyek untuk melihat detail pengerjaan.</p>
       </div>
 
       <!-- Filter -->

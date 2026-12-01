@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = `${profile.name} — Portfolio`,
-  description = 'Portofolio Yusuf Habibullah Santoso — Mahasiswa Teknik Informatika PENS. Videografi, Editing, Desain Grafis, UI/UX, dan Web / Mobile Development.',
+  title = `${profile.name} | Portfolio`,
+  description = 'Portofolio Yusuf Habibullah Santoso, mahasiswa Teknik Informatika PENS. Pengembangan web dan mobile, videografi, editing, fotografi, serta desain grafis.',
 } = Astro.props;
 ---
 
@@ -44,12 +44,68 @@ const {
 
     <script>
       function initSpotlightCards() {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const cards = document.querySelectorAll<HTMLElement>('.spotlight-card');
+
         cards.forEach((card) => {
+          if (card.dataset.spotlightInit === 'true') return;
+          card.dataset.spotlightInit = 'true';
+
+          let curX = 0;
+          let curY = 0;
+          let tgtX = 0;
+          let tgtY = 0;
+          let active = false;
+          let rafId: number | null = null;
+          let lastTime = 0;
+
+          function tick(now: number) {
+            const dt = lastTime ? Math.min((now - lastTime) / 16.667, 3) : 1;
+            lastTime = now;
+            const factor = 1 - Math.pow(1 - 0.18, dt);
+
+            curX += (tgtX - curX) * factor;
+            curY += (tgtY - curY) * factor;
+
+            card.style.setProperty('--mouse-x', `${curX.toFixed(1)}px`);
+            card.style.setProperty('--mouse-y', `${curY.toFixed(1)}px`);
+
+            if (active || Math.abs(tgtX - curX) > 0.3 || Math.abs(tgtY - curY) > 0.3) {
+              rafId = window.requestAnimationFrame(tick);
+            } else {
+              rafId = null;
+              lastTime = 0;
+            }
+          }
+
+          card.addEventListener('mouseenter', (e) => {
+            const rect = card.getBoundingClientRect();
+            curX = tgtX = e.clientX - rect.left;
+            curY = tgtY = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${curX.toFixed(1)}px`);
+            card.style.setProperty('--mouse-y', `${curY.toFixed(1)}px`);
+            active = true;
+            if (!reduceMotion && rafId === null) {
+              lastTime = 0;
+              rafId = window.requestAnimationFrame(tick);
+            }
+          });
+
           card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
-            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            tgtX = e.clientX - rect.left;
+            tgtY = e.clientY - rect.top;
+            if (reduceMotion) {
+              card.style.setProperty('--mouse-x', `${tgtX}px`);
+              card.style.setProperty('--mouse-y', `${tgtY}px`);
+            } else if (rafId === null) {
+              lastTime = 0;
+              rafId = window.requestAnimationFrame(tick);
+            }
+          });
+
+          card.addEventListener('mouseleave', () => {
+            active = false;
           });
         });
       }

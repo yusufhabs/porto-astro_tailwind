@@ -3,7 +3,7 @@
     class="reveal-photo relative w-full aspect-[4/5] rounded-xl overflow-hidden border border-white/[0.08] bg-neutral-950 cursor-pointer select-none"
     role="button"
     tabindex="0"
-    aria-label="Foto interaktif — arahkan kursor atau ketuk untuk membuka foto asli"
+    aria-label="Foto interaktif, arahkan kursor atau ketuk untuk membuka foto asli"
   >
     <!-- Layer bawah: foto asli -->
     <img
@@ -17,7 +17,7 @@
       id="reveal-mask-layer"
       src="/images/gambar_layer_1.png"
       alt="Ilustrasi Astronot"
-      class="absolute inset-0 w-full h-full object-cover transition-opacity duration-200"
+      class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
       style="-webkit-mask-image: radial-gradient(circle 0px at 50% 50%, transparent 0%, black 0%); mask-image: radial-gradient(circle 0px at 50% 50%, transparent 0%, black 0%);"
       loading="lazy"
     />
@@ -33,22 +33,94 @@
   function initRevealPhoto() {
     const wrapper = document.querySelector('.reveal-photo') as HTMLElement | null;
     const maskLayer = document.getElementById('reveal-mask-layer') as HTMLElement | null;
-    if (!wrapper || !maskLayer) return;
+    if (!wrapper || !maskLayer || wrapper.dataset.revealInit === 'true') return;
+    wrapper.dataset.revealInit = 'true';
 
-    const RADIUS = 130;
+    const TARGET_RADIUS = 145;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let lockedOpen = false;
+    let currentX = 0;
+    let currentY = 0;
+    let currentR = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let targetR = 0;
+    let rafId: number | null = null;
+    let lastTime = 0;
 
-    function resetMask() {
-      maskLayer!.style.opacity = '1';
-      maskLayer!.style.maskImage = 'radial-gradient(circle 0px at 50% 50%, transparent 0%, black 0%)';
-      maskLayer!.style.webkitMaskImage = maskLayer!.style.maskImage;
+    function applyMask(x: number, y: number, r: number) {
+      const val =
+        r <= 0.5
+          ? `radial-gradient(circle 0px at ${x.toFixed(1)}px ${y.toFixed(1)}px, transparent 0%, black 0%)`
+          : `radial-gradient(circle ${r.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px, transparent 0%, transparent 52%, rgba(0, 0, 0, 0.45) 78%, black 100%)`;
+      maskLayer!.style.maskImage = val;
+      maskLayer!.style.webkitMaskImage = val;
     }
 
-    function updateMask(x: number, y: number) {
+    function step(now: number) {
+      const dt = lastTime ? Math.min((now - lastTime) / 16.667, 3) : 1;
+      lastTime = now;
+
+      const posFactor = 1 - Math.pow(1 - 0.18, dt);
+      const radFactor = 1 - Math.pow(1 - 0.16, dt);
+
+      currentX += (targetX - currentX) * posFactor;
+      currentY += (targetY - currentY) * posFactor;
+      currentR += (targetR - currentR) * radFactor;
+
+      applyMask(currentX, currentY, currentR);
+
+      const settled =
+        Math.abs(targetX - currentX) < 0.25 &&
+        Math.abs(targetY - currentY) < 0.25 &&
+        Math.abs(targetR - currentR) < 0.25;
+
+      if (!settled) {
+        rafId = window.requestAnimationFrame(step);
+      } else {
+        currentX = targetX;
+        currentY = targetY;
+        currentR = targetR;
+        applyMask(currentX, currentY, currentR);
+        rafId = null;
+        lastTime = 0;
+      }
+    }
+
+    function startLoop() {
+      if (reduceMotion) {
+        currentX = targetX;
+        currentY = targetY;
+        currentR = targetR;
+        applyMask(currentX, currentY, currentR);
+        return;
+      }
+      if (rafId === null) {
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(step);
+      }
+    }
+
+    function moveTo(clientX: number, clientY: number) {
       if (lockedOpen) return;
+      const rect = wrapper!.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      if (currentR < 1) {
+        currentX = x;
+        currentY = y;
+      }
+      targetX = x;
+      targetY = y;
+      targetR = TARGET_RADIUS;
       maskLayer!.style.opacity = '1';
-      maskLayer!.style.maskImage = `radial-gradient(circle ${RADIUS}px at ${x}px ${y}px, transparent 0%, transparent 75%, black 100%)`;
-      maskLayer!.style.webkitMaskImage = maskLayer!.style.maskImage;
+      startLoop();
+    }
+
+    function closeReveal() {
+      if (lockedOpen) return;
+      targetR = 0;
+      startLoop();
     }
 
     function toggleReveal() {
@@ -56,34 +128,36 @@
       if (lockedOpen) {
         maskLayer!.style.opacity = '0';
       } else {
-        resetMask();
+        targetR = 0;
+        currentR = 0;
+        applyMask(currentX, currentY, 0);
+        maskLayer!.style.opacity = '1';
       }
     }
 
-    wrapper.addEventListener('mousemove', (e) => {
-      const rect = wrapper.getBoundingClientRect();
-      updateMask(e.clientX - rect.left, e.clientY - rect.top);
+    wrapper.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') moveTo(e.clientX, e.clientY);
     });
-
-    wrapper.addEventListener('mouseleave', () => {
-      if (!lockedOpen) resetMask();
-    });
+    wrapper.addEventListener('mousemove', (e) => moveTo(e.clientX, e.clientY));
+    wrapper.addEventListener('mouseleave', closeReveal);
 
     wrapper.addEventListener(
-      'touchmove',
+      'touchstart',
       (e) => {
-        if (lockedOpen) return;
         const touch = e.touches[0];
-        if (!touch) return;
-        const rect = wrapper.getBoundingClientRect();
-        updateMask(touch.clientX - rect.left, touch.clientY - rect.top);
+        if (touch) moveTo(touch.clientX, touch.clientY);
       },
       { passive: true }
     );
-
-    wrapper.addEventListener('touchend', () => {
-      if (!lockedOpen) resetMask();
-    });
+    wrapper.addEventListener(
+      'touchmove',
+      (e) => {
+        const touch = e.touches[0];
+        if (touch) moveTo(touch.clientX, touch.clientY);
+      },
+      { passive: true }
+    );
+    wrapper.addEventListener('touchend', closeReveal);
 
     wrapper.addEventListener('click', toggleReveal);
     wrapper.addEventListener('keydown', (e) => {

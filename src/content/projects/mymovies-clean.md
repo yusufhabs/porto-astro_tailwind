@@ -1,6 +1,6 @@
 ---
-title: "MyMovies — Aplikasi Daftar Film (Flutter)"
-description: "Aplikasi mobile Flutter dengan arsitektur berlapis untuk menelusuri film Now Playing, pencarian judul, detail sinopsis & pemeran, serta daftar favorit."
+title: "MyMovies: Aplikasi Daftar Film (Flutter)"
+description: "Aplikasi mobile Flutter untuk menelusuri film Now Playing, pencarian judul, detail sinopsis & pemeran, serta daftar favorit."
 category: "it"
 tags: ["Flutter", "Dart", "Provider", "REST API"]
 image: "/images/mymovies-cover.png"
@@ -16,17 +16,15 @@ gallery:
 order: 3
 ---
 
-<!-- Tambahkan `link: "https://github.com/..."` jika ingin menautkan repository GitHub. -->
-
 ## Ringkasan
-Aplikasi mobile berbasis **Flutter** (Dart SDK `>=3.0.0`) dengan tampilan Material 3 tema gelap yang disusun menggunakan pemisahan lapisan `core`, `models`, `data` (*datasource* & *repository*), `providers`, dan `screens`.
+Aplikasi mobile **Flutter** (Dart SDK `>=3.0.0`) bertema gelap Material 3 yang memisahkan kode ke dalam lapisan `core`, `models`, `data` (datasource & repository), `providers`, dan `screens`.
 
 ## Alur Halaman & Fitur
-1. **Halaman Login:** Form masuk dengan validasi format email serta panjang kata sandi minimal 6 karakter.
+1. **Halaman Login:** Form masuk dengan validasi format email dan panjang kata sandi minimal 6 karakter.
 2. **Beranda (Now Playing):** Menampilkan daftar film yang sedang tayang lengkap dengan poster, rating, tahun rilis, ringkasan singkat, dan tombol favorit cepat.
-3. **Pencarian Film:** Pencarian judul film secara asinkron dengan penanganan status *loading* dan *error*.
-4. **Detail Film & Pemeran:** Menampilkan backdrop, poster, skor rating, tanggal rilis, durasi, genre, sinopsis lengkap, serta daftar pemeran.
-5. **Daftar Favorit:** Menyimpan dan mengelola film favorit secara lokal di perangkat menggunakan `SharedPreferences`.
+3. **Pencarian Film:** Pencarian judul film secara asinkron dengan penanganan status loading dan error.
+4. **Detail Film & Pemeran:** Menampilkan backdrop, poster, skor rating, tanggal rilis, durasi, genre, sinopsis, serta daftar pemeran.
+5. **Daftar Favorit:** Menyimpan film favorit secara lokal di perangkat menggunakan `SharedPreferences`.
 
 ## Teknologi yang Digunakan
-Menggunakan `provider` untuk state management, `http` untuk komunikasi API, `cached_network_image` untuk optimalisasi poster film, dan `google_fonts`.
+Menggunakan `provider` untuk state management, `http` untuk komunikasi API TMDB, `cached_network_image` untuk cache dan pemuatan poster film, serta `google_fonts`.
