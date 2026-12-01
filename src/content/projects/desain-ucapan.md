@@ -1,6 +1,6 @@
 ---
-title: "Desain Ucapan Hari Besar (Prokopim Magetan)"
-description: "Desain grafis ucapan hari besar nasional dan peringatan daerah untuk media sosial resmi Pemerintah Kabupaten Magetan."
+title: "Commemorative Greeting Designs (Prokopim Magetan)"
+description: "Social media graphic designs for national holidays and regional anniversaries published for the Magetan Regency Government."
 category: "design"
 tags: ["Graphic Design", "Social Media", "Instagram", "PKL"]
 image: "/images/desain-ucapan-cover.png"
@@ -8,20 +8,20 @@ showImageInDetail: false
 galleryLayout: "desktop"
 gallery:
   - src: "/images/desain-ucapan-santri.png"
-    caption: "1. Ucapan Hari Santri Nasional 2023 (22 Okt 2023)"
+    caption: "1. National Santri Day 2023 Greeting (Oct 22, 2023)"
     href: "https://www.instagram.com/p/CyrvXpmPBzH/"
-    hrefLabel: "Buka di Instagram"
+    hrefLabel: "Open on Instagram"
   - src: "/images/desain-ucapan-lumajang.png"
-    caption: "2. Ucapan Hari Jadi ke-768 Kab. Lumajang (15 Des 2023)"
+    caption: "2. 768th Lumajang Anniversary Greeting (Dec 15, 2023)"
     href: "https://www.instagram.com/p/C03A4aqPrHh/"
-    hrefLabel: "Buka di Instagram"
+    hrefLabel: "Open on Instagram"
 year: "2023"
 order: 9
 ---
 
-## Ringkasan
-Desain konten ucapan untuk akun resmi **@prokopimmagetan** selama kegiatan PKL saat SMK pada momen hari besar nasional dan peringatan hari jadi daerah, menyesuaikan tata letak foto pimpinan, tipografi tema, logo acara, serta identitas instansi.
+## Overview
+Social media greeting graphics designed for **@prokopimmagetan** during my vocational high school field internship (PKL), combining official portraits, commemorative typography, event logos, and government branding guidelines.
 
-## Karya yang Dilampirkan
-1. **Selamat Hari Santri Nasional Tahun 2023 (22 Oktober 2023):** Desain ucapan dengan tema "Jihad Santri Jayakan Negeri" ([Lihat Post Instagram](https://www.instagram.com/p/CyrvXpmPBzH/)).
-2. **Selamat Hari Jadi ke-768 Kabupaten Lumajang (15 Desember 2023):** Desain ucapan resmi Pemerintah Kabupaten Magetan dengan tema "Sinergi Bersama Kuatkan UMKM" ([Lihat Post Instagram](https://www.instagram.com/p/C03A4aqPrHh/)).
+## Included Works
+1. **National Santri Day 2023 (Oct 22, 2023):** Official greeting design featuring the theme "Jihad Santri Jayakan Negeri" ([View Instagram Post](https://www.instagram.com/p/CyrvXpmPBzH/)).
+2. **768th Anniversary of Lumajang Regency (Dec 15, 2023):** Official greeting post on behalf of the Magetan Regency Government featuring the theme "Sinergi Bersama Kuatkan UMKM" ([View Instagram Post](https://www.instagram.com/p/C03A4aqPrHh/)).

@@ -1,10 +1,10 @@
 ---
 name: "Dewan Ambalan Satria Abdi Dharma (SMKN 1 Bendo)"
 shortName: "Dewan Ambalan"
-role: "Pengurus / Seksi IT"
-period: "Masa SMK"
+role: "Committee / IT Section"
+period: "Vocational High School"
 logo: "/images/logo-ambalan.png"
 order: 4
 ---
 
-Bertugas mengelola media sosial, penyampaian informasi, dokumentasi, serta berbagai kebutuhan publikasi digital kegiatan Dewan Ambalan.
+Responsible for managing social media channels, information updates, documentation, and digital publication materials for Dewan Ambalan activities.

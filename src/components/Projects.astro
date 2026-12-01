@@ -6,7 +6,7 @@ const projectsRaw = await getCollection('projects');
 const projects = projectsRaw.sort((a, b) => a.data.order - b.data.order);
 
 const allFilters = [
-  { label: 'Semua', value: 'all' },
+  { label: 'All', value: 'all' },
   { label: 'Design', value: 'design' },
   { label: 'UI/UX', value: 'uiux' },
   { label: 'Video', value: 'video' },
@@ -23,8 +23,8 @@ const filters = allFilters.filter(
   <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
       <div>
-        <h2 class="text-sm font-mono uppercase tracking-wider text-neutral-400">Proyek</h2>
-        <p class="text-sm text-neutral-400 mt-1">Pilih proyek untuk melihat detail pengerjaan.</p>
+        <h2 class="text-sm font-mono uppercase tracking-wider text-neutral-400">Projects</h2>
+        <p class="text-sm text-neutral-400 mt-1">Select a project to view its details.</p>
       </div>
 
       <!-- Filter -->
@@ -60,7 +60,7 @@ const filters = allFilters.filter(
     </div>
 
     <p id="empty-state" class="hidden text-neutral-500 text-sm mt-6">
-      Belum ada proyek di kategori ini.
+      No projects in this category yet.
     </p>
   </div>
 </section>

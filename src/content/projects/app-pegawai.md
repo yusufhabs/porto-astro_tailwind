@@ -1,23 +1,23 @@
 ---
-title: "App Pegawai: Manajemen SDM & Absensi"
-description: "Aplikasi web Laravel 11 untuk pengelolaan pegawai, departemen, jabatan, absensi harian, dan penggajian dengan hak akses Admin dan Staff."
+title: "App Pegawai: HR & Attendance Management"
+description: "Laravel 11 web application for managing employees, departments, job positions, daily attendance, and payroll with Admin and Staff roles."
 category: "it"
 tags: ["Laravel 11", "PHP", "Tailwind CSS", "MySQL"]
 image: "/images/app-pegawai-dashboard.png"
 gallery:
   - src: "/images/app-pegawai-employees.png"
-    caption: "Halaman Data Pegawai (DataTables CRUD)"
+    caption: "Employee Data Page (DataTables CRUD)"
 year: "2025"
 order: 2
 ---
 
-## Ringkasan
-Aplikasi web manajemen kepegawaian dan absensi yang dibangun dengan **Laravel 11** (`PHP ^8.2`), Blade template, **Tailwind CSS**, dan Vite.
+## Overview
+An employee management and attendance web application built with **Laravel 11** (`PHP ^8.2`), Blade templates, **Tailwind CSS**, and Vite.
 
-## Fitur Utama
-- **Autentikasi & Pemisahan Peran:** Fitur login, lupa/reset kata sandi, dan pembatasan rute untuk peran `admin` serta `staff`.
-- **Manajemen Master Data (Admin):** Membuat akun user sekaligus profil pegawai, serta mengelola data pegawai, departemen, dan jabatan (`positions`).
-- **Absensi & Penggajian:** Admin memegang kontrol penuh atas rekap absensi dan penggajian, sementara Staff dapat mengisi absensi harian serta melihat riwayat kehadiran dan slip gaji pribadi.
+## Key Features
+- **Authentication & Role Separation:** Login, forgot/reset password flows, and route access control for `admin` and `staff` roles.
+- **Master Data Management (Admin):** Create user accounts together with employee profiles, and manage employee records, departments, and job positions (`positions`).
+- **Attendance & Payroll:** Admins have full control over attendance records and payroll, while Staff members can log daily attendance and check their personal attendance history and payslips.
 
-## Struktur Basis Data
-Menggunakan skema relasional lewat Laravel Migrations yang mencakup tabel `users` (berbasis role), `departments`, `positions`, `employees`, `attendance`, dan `salaries`.
+## Database Structure
+Built with relational schemas using Laravel Migrations covering `users` (role-based), `departments`, `positions`, `employees`, `attendance`, and `salaries`.

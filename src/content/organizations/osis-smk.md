@@ -1,10 +1,10 @@
 ---
 name: "OSIS SMKN 1 Bendo"
 shortName: "OSIS"
-role: "Pengurus OSIS"
-period: "Masa SMK"
+role: "OSIS Committee Member"
+period: "Vocational High School"
 logo: "/images/logo-osis.png"
 order: 3
 ---
 
-Aktif dalam kepengurusan Organisasi Siswa Intra Sekolah (OSIS) serta terlibat dalam perencanaan dan pelaksanaan kegiatan kesiswaan selama masa SMK.
+Served on the student council committee (OSIS) and helped plan and run student events during vocational high school.

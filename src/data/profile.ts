@@ -6,12 +6,12 @@ export const profile = {
   repoUrl: 'https://github.com/yusufhabs/porto-astro_tailwind',
   location: 'Surabaya, Indonesia',
   university: 'Politeknik Elektronika Negeri Surabaya (PENS)',
-  major: 'Teknik Informatika',
-  roles: 'Web & Mobile Developer, Videografer, Editor & Graphic Designer',
+  major: 'Informatics Engineering',
+  roles: 'Web & Mobile Developer, Videographer, Editor & Graphic Designer',
   tagline:
-    'Mahasiswa Teknik Informatika PENS yang berfokus pada pengembangan aplikasi web dan mobile, dengan latar belakang multimedia di bidang video, fotografi, dan desain grafis.',
+    'Informatics Engineering student at PENS focusing on web and mobile app development, with a background in video production, photography, and graphic design.',
   bio: [
-    'Saya adalah mahasiswa aktif Program Studi Teknik Informatika di Politeknik Elektronika Negeri Surabaya (PENS). Dalam studi dan pengerjaan proyek, saya berfokus pada pengembangan antarmuka web dan aplikasi mobile.',
-    'Sebelumnya saat menempuh pendidikan di SMKN 1 Bendo, saya banyak mengerjakan produksi konten visual melalui kegiatan OSIS, Dewan Ambalan, UKK 2024, serta Praktik Kerja Lapangan (PKL) di Multimedia Production dan Prokopim Kabupaten Magetan. Di bangku kuliah saat ini, saya melanjutkan aktivitas kreatif tersebut melalui organisasi kemahasiswaan LMB PENS dan IMMS.',
+    'I am an active Informatics Engineering undergraduate student at Politeknik Elektronika Negeri Surabaya (PENS). In my studies and projects, I focus on building web interfaces and mobile applications.',
+    'Previously at SMKN 1 Bendo, I produced visual content through OSIS, Dewan Ambalan, my 2024 Vocational Competency Exam (UKK), and field internships (PKL) at Multimedia Production and Prokopim Magetan. During college, I continue that creative work through student organizations LMB PENS and IMMS.',
   ],
 } as const;

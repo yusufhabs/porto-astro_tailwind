@@ -8,12 +8,12 @@ const year = new Date().getFullYear();
   <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-10 sm:py-12">
     <div class="surface-card spotlight-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
       <div>
-        <p class="font-mono text-xs text-neutral-500 mb-2">Kontak</p>
+        <p class="font-mono text-xs text-neutral-500 mb-2">Contact</p>
         <h2 class="font-semibold text-neutral-100 text-xl sm:text-2xl tracking-tight">
-          Tertarik berdiskusi atau bekerja sama?
+          Interested in working together or having a discussion?
         </h2>
         <p class="text-sm text-neutral-400 mt-1.5">
-          Hubungi langsung melalui email atau kunjungi profil GitHub dan LinkedIn saya.
+          Reach out directly via email or visit my GitHub and LinkedIn profiles.
         </p>
       </div>
 
@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
           href={`mailto:${profile.email}`}
           class="px-5 py-2.5 rounded-lg bg-neutral-100 text-neutral-950 font-semibold hover:bg-white transition-colors"
         >
-          Kirim Email
+          Send Email
         </a>
         <button
           id="copy-email-btn"
@@ -68,7 +68,7 @@ const year = new Date().getFullYear();
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(email);
-        btn.textContent = 'Email tersalin!';
+        btn.textContent = 'Email copied!';
         btn.classList.add('text-white', 'border-white/30');
         setTimeout(() => {
           btn.textContent = email;

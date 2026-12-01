@@ -1,25 +1,25 @@
 ---
-title: "App Manakhah: E-Commerce Toko Kebutuhan Rumah"
-description: "Aplikasi toko online Laravel 12 dengan katalog produk, keranjang belanja, checkout, unggah bukti bayar, dan panel admin."
+title: "App Manakhah: Household Goods E-Commerce"
+description: "Laravel 12 online store web application featuring a product catalog, shopping cart, checkout, payment proof upload, and admin panel."
 category: "it"
 tags: ["Laravel 12", "PHP", "Bootstrap", "MySQL"]
 image: "/images/app-manakhah-home.png"
 gallery:
   - src: "/images/app-manakhah-catalog.png"
-    caption: "Halaman Katalog & Filter Produk"
+    caption: "Product Catalog & Category Filter"
   - src: "/images/app-manakhah-admin.png"
-    caption: "Dashboard Admin Toko"
+    caption: "Store Admin Dashboard"
 year: "2025"
 order: 4
 ---
 
-## Ringkasan
-Aplikasi e-commerce kebutuhan sehari-hari dengan skema belanja online dan ambil di toko, dibangun menggunakan **Laravel 12** (`PHP ^8.2`), controller autentikasi custom, dan Bootstrap.
+## Overview
+An e-commerce web application for daily household essentials supporting online ordering and in-store pickup, built with **Laravel 12** (`PHP ^8.2`), custom authentication controllers, and Bootstrap.
 
-## Fitur Utama
-- **Katalog & Pencarian Pelanggan:** Halaman beranda, kategori produk, daftar produk aktif dengan filter kategori, dan halaman detail barang.
-- **Keranjang, Checkout & Pembayaran:** Mengelola item keranjang belanja, checkout, mengunggah bukti pembayaran, dan memantau riwayat status pesanan.
-- **Panel Admin:** Dashboard admin, pengelolaan produk (`Admin\ProductController`), serta konfirmasi bukti bayar dan pembaruan status pesanan.
+## Key Features
+- **Customer Catalog & Browsing:** Home page, product categories, active product listings with category filtering, and product detail pages.
+- **Cart, Checkout & Payments:** Manage cart items, complete checkout, upload payment proofs, and track order status history.
+- **Admin Panel:** Store dashboard, product management (`Admin\ProductController`), payment proof confirmation, and order status updates.
 
-## Struktur Basis Data
-Mengelola data lewat tabel `users` (dengan `role`), `categories`, `products`, `carts`, `orders`, `order_items`, dan `payment_proofs`.
+## Database Structure
+Manages data using `users` (with `role`), `categories`, `products`, `carts`, `orders`, `order_items`, and `payment_proofs` tables.

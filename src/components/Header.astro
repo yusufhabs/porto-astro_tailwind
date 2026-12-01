@@ -2,17 +2,17 @@
 import { profile } from '../data/profile';
 
 const navItems = [
-  { label: 'Tentang', href: '/#about', id: 'about' },
-  { label: 'Pengalaman', href: '/#experience', id: 'experience' },
+  { label: 'About', href: '/#about', id: 'about' },
+  { label: 'Experience', href: '/#experience', id: 'experience' },
   { label: 'Tools', href: '/#skills', id: 'skills' },
-  { label: 'Proyek', href: '/#projects', id: 'projects' },
-  { label: 'Kontak', href: '/#contact', id: 'contact' },
+  { label: 'Projects', href: '/#projects', id: 'projects' },
+  { label: 'Contact', href: '/#contact', id: 'contact' },
 ];
 ---
 
 <header class="fixed top-0 inset-x-0 z-50 bg-[#09090b]/85 backdrop-blur-md border-b border-white/[0.08]">
   <nav
-    aria-label="Navigasi utama"
+    aria-label="Main navigation"
     class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 h-16 flex items-center justify-between gap-4"
   >
     <a
@@ -46,7 +46,7 @@ const navItems = [
       type="button"
       aria-expanded="false"
       aria-controls="mobile-menu"
-      aria-label="Menu navigasi"
+      aria-label="Navigation menu"
       class="md:hidden inline-flex items-center justify-center h-9 w-9 rounded-lg border border-neutral-800 bg-neutral-900/70 text-neutral-300 hover:text-white hover:border-neutral-700 transition-colors"
     >
       <svg id="menu-icon-open" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">

@@ -1,27 +1,23 @@
 ---
-title: "Video Dokumentasi Kegiatan (Prokopim Magetan)"
-description: "Produksi video reels dokumentasi acara daerah dan kegiatan pimpinan bersama tim Prokopim Kabupaten Magetan."
+title: "Event Video Documentation (Prokopim Magetan)"
+description: "Short-form Instagram Reels video documentation covering regional events and ceremonies with the Prokopim Magetan team."
 category: "video"
-tags: ["Videografi", "Reels", "Dokumentasi", "PKL"]
+tags: ["Videography", "Reels", "Documentation", "PKL"]
 image: "/images/video-dok-cover.png"
 showImageInDetail: false
 galleryLayout: "desktop"
 gallery:
   - src: "/images/video-dok-parade.png"
-    caption: "1. Parade Surya Senja (17 Nov 2023)"
+    caption: "1. Parade Surya Senja (Nov 17, 2023)"
     href: "https://www.instagram.com/reel/CzxDdn6PyhP/"
-    hrefLabel: "Tonton Reel"
+    hrefLabel: "Watch Reel"
   - src: "/images/video-dok-paskibraka.png"
-    caption: "2. Pengukuhan Paskibraka HUT RI ke-78 (16 Agu 2023)"
+    caption: "2. 78th Independence Day Paskibraka Inauguration (Aug 16, 2023)"
     href: "https://www.instagram.com/reel/Cv_vqUXgqAM/"
-    hrefLabel: "Tonton Reel"
+    hrefLabel: "Watch Reel"
 year: "2023"
 order: 7
 ---
 
-## Ringkasan
-Kumpulan video dokumentasi format Instagram Reels yang tayang di akun **@prokopimmagetan** selama kegiatan PKL saat SMK. Tautan langsung mengarah ke tiap Reels agar mudah diputar tanpa mengunduh file video asli.
-
-## Daftar Dokumentasi
-1. **Parade Surya Senja (17 November 2023):** Dokumentasi penampilan pelajar se-Kecamatan Poncol, Magetan ([Tonton Reel](https://www.instagram.com/reel/CzxDdn6PyhP/)).
-2. **Pengukuhan Paskibraka / HUT RI ke-78 (16 Agustus 2023):** Dokumentasi prosesi upacara pengukuhan di Pendapa Surya Graha Magetan ([Tonton Reel](https://www.instagram.com/reel/Cv_vqUXgqAM/)).
+## Overview
+A collection of Instagram Reels documentation videos published on **@prokopimmagetan** during my vocational high school field internship (PKL). Each card links directly to the original Reel on Instagram to keep page loads light without hosting large raw video files.

@@ -1,6 +1,6 @@
 ---
-title: "QualiTrack: Platform Manajemen Audit & Mutu"
-description: "Platform manajemen audit, checklist digital (ISO 9001/14001/GMP), pencatatan temuan, dan pelacakan CAPA yang tersedia di web dan Google Play Store."
+title: "QualiTrack: Audit & Quality Management Platform"
+description: "Centralized platform for audit planning, digital checklists (ISO 9001/14001/GMP), finding records, and CAPA tracking across web and Android."
 category: "it"
 tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Flutter"]
 image: "/images/qualitrack-cover.png"
@@ -8,15 +8,15 @@ showImageInDetail: false
 galleryLayout: "desktop"
 gallery:
   - src: "/images/qualitrack-web.png"
-    caption: "1. Tampilan Website Resmi (qualitrack.my.id)"
+    caption: "1. Official Website Preview (qualitrack.my.id)"
     href: "https://qualitrack.my.id/"
-    hrefLabel: "Buka Website"
+    hrefLabel: "Open Website"
   - src: "/images/qualitrack-playstore.png"
-    caption: "2. Rilis Aplikasi Android di Google Play Store"
+    caption: "2. Android App Release on Google Play Store"
     href: "https://play.google.com/store/apps/details?id=com.qualitrack.app"
-    hrefLabel: "Lihat di Play Store"
+    hrefLabel: "View on Play Store"
 link: "https://qualitrack.my.id/"
-linkLabel: "Kunjungi Website"
+linkLabel: "Visit Website"
 links:
   - label: "Google Play Store"
     url: "https://play.google.com/store/apps/details?id=com.qualitrack.app"
@@ -25,14 +25,14 @@ featured: true
 order: 1
 ---
 
-## Ringkasan
-**QualiTrack** adalah sistem manajemen audit internal dan penjaminan mutu hasil kerja tim **IT PENS x AgileTeknik / PT. Sinergi Dimensi Informatika (Sindika)**. Layanan ini sudah dipublikasikan melalui web [qualitrack.my.id](https://qualitrack.my.id/) dan aplikasi Android di [Google Play Store](https://play.google.com/store/apps/details?id=com.qualitrack.app).
+## Overview
+**QualiTrack** is an internal audit and quality management system built by **IT PENS x AgileTeknik / PT. Sinergi Dimensi Informatika (Sindika)**. It is published on the web at [qualitrack.my.id](https://qualitrack.my.id/) and as an Android app on [Google Play Store](https://play.google.com/store/apps/details?id=com.qualitrack.app).
 
-Pada proyek ini, saya mengerjakan bagian **Frontend Developer** menggunakan **React**, **TypeScript**, **Vite**, **Tailwind CSS**, **Axios**, dan **Recharts**.
+On this project, I worked as a **Frontend Developer** building the web interface with **React**, **TypeScript**, **Vite**, **Tailwind CSS**, **Axios**, and **Recharts**.
 
-## Fitur Utama
-- **Audit Plan & Jadwal Tahunan:** Menyusun jadwal audit tahunan dan menugaskan auditor per klausul.
-- **Digital Audit Checklist:** Mengisi daftar periksa digital di lapangan (mendukung standar ISO 9001, ISO 14001, GMP) beserta foto bukti dan catatan.
-- **Findings Management:** Mencatat temuan audit dengan klasifikasi Major NC, Minor NC, dan OFI.
-- **CAPA Tracking:** Memantau tindakan korektif dan preventif lengkap dengan PIC, tenggat waktu, hingga verifikasi close-out.
-- **Compliance Score, SPC Analysis & Quality Scorecard:** Menampilkan kepatuhan per departemen, control chart (Cp/Cpk), dan ringkasan skor mutu.
+## Key Features
+- **Audit Plan & Annual Schedule:** Manage yearly audit schedules and assign auditors per clause.
+- **Digital Audit Checklist:** Fill out field audit checklists (supporting ISO 9001, ISO 14001, and GMP standards) with photo evidence and notes.
+- **Findings Management:** Log audit findings classified as Major NC, Minor NC, or OFI.
+- **CAPA Tracking:** Monitor corrective and preventive actions with assigned PICs, deadlines, and close-out verification.
+- **Compliance Score, SPC Analysis & Quality Scorecard:** Track compliance per department, control charts (Cp/Cpk), and overall quality score summaries.

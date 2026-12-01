@@ -3,20 +3,20 @@
     class="reveal-photo relative w-full aspect-[4/5] rounded-xl overflow-hidden border border-white/[0.08] bg-neutral-950 cursor-pointer select-none"
     role="button"
     tabindex="0"
-    aria-label="Foto interaktif, arahkan kursor atau ketuk untuk membuka foto asli"
+    aria-label="Interactive photo, hover or tap to reveal the real photo"
   >
-    <!-- Layer bawah: foto asli -->
+    <!-- Bottom layer: real photo -->
     <img
       src="/images/gambar_layer_2.png"
-      alt="Foto Yusuf Habibullah Santoso"
+      alt="Photo of Yusuf Habibullah Santoso"
       class="absolute inset-0 w-full h-full object-cover brightness-[0.95] contrast-[1.03]"
       loading="lazy"
     />
-    <!-- Layer atas: ilustrasi astronot -->
+    <!-- Top layer: astronaut illustration -->
     <img
       id="reveal-mask-layer"
       src="/images/gambar_layer_1.png"
-      alt="Ilustrasi Astronot"
+      alt="Astronaut Illustration"
       class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
       style="-webkit-mask-image: radial-gradient(circle 0px at 50% 50%, transparent 0%, black 0%); mask-image: radial-gradient(circle 0px at 50% 50%, transparent 0%, black 0%);"
       loading="lazy"
@@ -25,7 +25,7 @@
 
   <div class="pt-3 px-1 flex items-center justify-between gap-3 text-xs">
     <span class="text-neutral-300 font-medium truncate">Yusuf H. Santoso</span>
-    <span class="font-mono text-neutral-500 shrink-0">Hover / klik</span>
+    <span class="font-mono text-neutral-500 shrink-0">Hover / click</span>
   </div>
 </div>
 

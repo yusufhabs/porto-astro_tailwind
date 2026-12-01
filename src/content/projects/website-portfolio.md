@@ -1,18 +1,18 @@
 ---
-title: "Website Portofolio Pribadi"
-description: "Website portofolio statis dibangun menggunakan Astro, Tailwind CSS, dan Content Collections."
+title: "Personal Portfolio Website"
+description: "Static portfolio website built using Astro, Tailwind CSS, and Content Collections."
 category: "it"
 tags: ["Astro", "Tailwind CSS", "TypeScript"]
 link: "https://github.com/yusufhabs/porto-astro_tailwind"
-linkLabel: "Lihat Repository GitHub"
+linkLabel: "View GitHub Repository"
 year: "2026"
 order: 5
 ---
 
-## Ringkasan
-Website pribadi untuk mendokumentasikan proyek IT, pengalaman PKL, organisasi, serta karya desain dan video.
+## Overview
+Personal website created to document IT projects, internship experience, student organizations, as well as design and video works.
 
-## Implementasi Teknis
-- Menggunakan **Astro Content Collections** berbasis Markdown untuk memisahkan data proyek dan pengalaman dari komponen tampilan.
-- Styling memakai **Tailwind CSS** dengan tata letak responsif di desktop maupun mobile.
-- Halaman tiap proyek dibangkitkan secara statis dari file Markdown masing-masing.
+## Technical Implementation
+- Uses Markdown-based **Astro Content Collections** to separate project and experience data from UI components.
+- Styled with **Tailwind CSS** using a responsive layout across desktop and mobile screens.
+- Generates static detail pages automatically from each project Markdown file.
